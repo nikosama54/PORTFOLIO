@@ -3,11 +3,13 @@ import { RouterOutlet } from '@angular/router';
 import { RouterModule } from '@angular/router';
 import { FlowbiteService } from '../app/services/flowbite.service';
 import { initFlowbite } from 'flowbite';
+import { HomeComponent } from "./pages/home/home.component";
+import { ProjectsComponent } from "./pages/projects/projects.component";
 
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterModule,],
+  imports: [RouterModule, HomeComponent, ProjectsComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
