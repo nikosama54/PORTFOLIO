@@ -60,34 +60,33 @@ export class NavbarComponent {
   }
 
   ngAfterViewInit() {
-    if (isPlatformBrowser(this.platformId)) {
-      const options = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.6,
-      };
+  if (isPlatformBrowser(this.platformId)) {
+    const options = {
+      root: null,
+      rootMargin: '-100px 0px -60% 0px', // top, right, bottom, left
+      threshold: 0.1, // Detecta cuando al menos el 20% de la sección entra en pantalla
+    };
 
-      const observer = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            this.activeSection = entry.target.id;
-          }
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          this.activeSection = entry.target.id;
         }
-      }, options);
+      }
+    }, options);
 
-      this.sections.forEach((id) => {
-        const section = document.getElementById(id);
-        if (section) {
-          observer.observe(section);
-        }
-      });
-    }
+    this.sections.forEach((id) => {
+      const section = document.getElementById(id);
+      if (section) {
+        observer.observe(section);
+      }
+    });
   }
+}
 
   scrollToNextSection(): void {
 
     const isLastSection = this.currentSectionIndex === this.sections.length - 1;
-    console.log(isLastSection)
     const targetId = isLastSection ? this.sections[0] : this.sections[this.currentSectionIndex + 1];
     const targetSection = document.getElementById(targetId);
 

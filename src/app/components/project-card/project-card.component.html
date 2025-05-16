@@ -1,0 +1,40 @@
+<div
+    class="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4 shadow-lg flex flex-col justify-between h-full text-white">
+    <img [src]="imageUrl" alt="Imagen del proyecto" class="w-full h-40 object-cover rounded-md mb-4" />
+    <div class="flex-1">
+        <h3 class="text-xl font-bold mb-2">{{ title }}</h3>
+        <p class="text-sm text-white/80">{{ description }}</p>
+    </div>
+    <div class=" mt-1 flex gap-1 containerTecnologies">
+       <app-tech-icons [technologies]="technologies" />
+    </div>
+    <div class=" mt-1 flex gap-1 containerTecnologies"></div>
+    <div class="mt-4 flex justify-between gap-2">
+        <div class="tooltip-container w-full">
+            <a [href]="liveUrl && !private ? liveUrl : null" [class.cursor-not-allowed]="!liveUrl || private"
+                [class.opacity-50]="!liveUrl || private" [attr.aria-disabled]="!liveUrl || private" target="_blank"
+                class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg text-sm transition w-full text-center block"
+                (click)="(!liveUrl || private) && $event.preventDefault()">
+                Ver en vivo
+            </a>
+            @if (private) {
+            <span class="tooltip-text">
+                Restringido por políticas
+            </span>
+            }
+        </div>
+        <div class="tooltip-container w-full">
+            <a [href]="private ? null : codeUrl" [class.cursor-not-allowed]="private" [class.opacity-50]="private"
+                [attr.aria-disabled]="private" target="_blank"
+                class="bg-white/10 hover:bg-white/20 border border-white/30 text-white px-4 py-2 rounded-lg text-sm transition w-full text-center block"
+                (click)="private && $event.preventDefault()">
+                Ver código
+            </a>
+            @if (private) {
+            <span class="tooltip-text">
+                Restringido por políticas
+            </span>
+            }
+        </div>
+    </div>
+</div>

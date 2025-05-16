@@ -1,7 +1,5 @@
-import { AfterViewInit, Component, Inject, PLATFORM_ID } from '@angular/core';
-import { FlowbiteService } from '../../services/flowbite.service';
-import * as AOS from 'aos';
-import { isPlatformBrowser } from '@angular/common';
+import { Component, Inject, PLATFORM_ID } from '@angular/core';
+
 @Component({
   selector: 'app-home',
   imports: [],
@@ -9,16 +7,9 @@ import { isPlatformBrowser } from '@angular/common';
   styleUrl: './home.component.scss'
 })
 
-export class HomeComponent implements AfterViewInit {
+export class HomeComponent {
   title = 'portfolio';
   constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
-
-  ngAfterViewInit(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      AOS.init({ duration: 800 });
-    }
-  }
- 
   
   mostrarToast = false;
 timeoutToast: any;
