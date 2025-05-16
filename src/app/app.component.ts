@@ -1,52 +1,25 @@
-import { AfterViewInit, Component, OnInit } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { AfterViewInit, Component, Inject, PLATFORM_ID } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { FlowbiteService } from '../app/services/flowbite.service';
-import { initFlowbite } from 'flowbite';
 import { HomeComponent } from "./pages/home/home.component";
 import { ProjectsComponent } from "./pages/projects/projects.component";
+import { AboutComponent } from "./pages/about/about.component";
+import { ContactComponent } from "./pages/contact/contact.component";
+import { NavbarComponent } from "./components/navbar/navbar.component";
+import { ParallaxService } from './services/parallax.service';
+import { isPlatformBrowser } from '@angular/common';
 
 
 @Component({
   selector: 'app-root',
-  imports: [RouterModule, HomeComponent, ProjectsComponent],
+  imports: [RouterModule, HomeComponent, ProjectsComponent, AboutComponent, ContactComponent, NavbarComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
-export class AppComponent implements OnInit, AfterViewInit {
-  title = 'portfolio';
+export class AppComponent implements AfterViewInit {
+  constructor(private parallaxService: ParallaxService) {}
+
   ngAfterViewInit(): void {
-   
-  }
-  constructor(private flowbiteService: FlowbiteService) { }
-  ngOnInit(): void {
-    this.flowbiteService.loadFlowbite((flowbite) => {
-      initFlowbite();
-    });
-  }
-  mostrarToast = false;
-timeoutToast: any;
-
-copiarCorreo(emailElement: HTMLElement) {
-  const correo = emailElement.textContent?.trim();
-  if (correo) {
-    navigator.clipboard.writeText(correo).then(() => {
-      this.mostrarToast = true;
-
-      // Cierra el toast automáticamente después de 3 segundos
-      clearTimeout(this.timeoutToast);
-      this.timeoutToast = setTimeout(() => {
-        this.mostrarToast = false;
-      }, 3000);
-    }).catch(err => {
-      console.error('Error al copiar el correo:', err);
-    });
+    
   }
 }
 
-cerrarToast() {
-  this.mostrarToast = false;
-  clearTimeout(this.timeoutToast);
-}
-
-}

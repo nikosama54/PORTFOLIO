@@ -1,9 +1,22 @@
-<main >
-  <div class="parallax-wrapper">
-    <img src="/background3.png" alt="Fondo" class="thumbnail parallax-bg">
-  </div>  
-  <app-home></app-home>  
-</main>
+<app-navbar></app-navbar>
+<!-- Fondo tipo parallax -->
+<div class="parallax-wrapper">
+    <img src="/background3.png" alt="Fondo" class="thumbnail parallax-bg" />
+  </div>
 <main>
- <app-projects></app-projects>
+  <section id="home" class="w-full min-h-screen flex justify-center items-center p-8">
+    <app-home></app-home>
+  </section>
+
+  <section id="projects" class="w-full min-h-screen flex justify-center items-center p-8">
+    <app-projects></app-projects>
+  </section>
+
+  <section id="about" class="w-full min-h-screen flex justify-center items-center p-8">
+    <app-about></app-about>
+  </section>
+
+  <section id="contact" class="w-full min-h-screen flex justify-center items-center p-8">
+    <app-contact></app-contact>
+  </section>
 </main>

@@ -1,0 +1,52 @@
+<!-- NAVBAR PRINCIPAL -->
+<nav class="fixed top-4 left-1/2 transform -translate-x-1/2 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl shadow-lg px-8 py-3 z-50 flex items-center gap-8 text-white">
+
+  <!-- BOTÓN HAMBURGUESA (SOLO EN MOBILE) -->
+  <button class="md:hidden" (click)="toggleMenu()">
+    <i-lucide [img]="Menu" class="w-6 h-6"></i-lucide>
+  </button>
+
+  <!-- ENLACES DEL NAV (SOLO DESKTOP) -->
+  <div class="hidden md:flex items-center gap-8">
+    <a [ngClass]="{ 'text-purple-400 font-semibold': activeSection === 'home' }" href="#home" class="flex items-center gap-2 hover:text-purple-300 transition">
+      <i-lucide [img]="Home" class="w-5 h-5"></i-lucide>
+      <span>Inicio</span>
+    </a>
+    <a [ngClass]="{ 'text-purple-400 font-semibold': activeSection === 'projects' }" href="#projects" class="flex items-center gap-2 hover:text-purple-300 transition">
+      <i-lucide [img]="Folder" class="w-5 h-5"></i-lucide>
+      <span>Proyectos</span>
+    </a>
+    <a [ngClass]="{ 'text-purple-400 font-semibold': activeSection === 'about' }" href="#about" class="flex items-center gap-2 hover:text-purple-300 transition">
+      <i-lucide [img]="User" class="w-5 h-5"></i-lucide>
+      <span>Sobre mí</span>
+    </a>
+    <a [ngClass]="{ 'text-purple-400 font-semibold': activeSection === 'contact' }" href="#contact" class="flex items-center gap-2 hover:text-purple-300 transition">
+      <i-lucide [img]="Mail" class="w-5 h-5"></i-lucide>
+      <span>Contacto</span>
+    </a>
+  </div>
+</nav>
+
+<!-- MENÚ MÓVIL DESPLEGABLE -->
+ @if (showMenu){
+  <div class="md:hidden fixed top-20 left-1/2 transform -translate-x-1/2 w-[90%] bg-[#1e1e1e] backdrop-blur-md rounded-2xl shadow-lg px-6 py-4 z-50 text-white flex flex-col gap-4 text-center">
+  <a href="#home" (click)="closeMenu()" class="hover:text-purple-300 transition">Inicio</a>
+  <a href="#projects" (click)="closeMenu()" class="hover:text-purple-300 transition">Proyectos</a>
+  <a href="#about" (click)="closeMenu()" class="hover:text-purple-300 transition">Sobre mí</a>
+  <a href="#contact" (click)="closeMenu()" class="hover:text-purple-300 transition">Contacto</a>
+</div>
+ }
+
+
+<!-- BOTÓN FLECHA ABAJO (sin cambios) -->
+<div 
+  class="fixed bottom-4 left-1/2 transform -translate-x-1/2 rounded-2xl shadow-lg px-8 py-3 z-50 flex items-center gap-8 text-white transition-opacity duration-300"
+  [ngClass]="{ 'opacity-0 pointer-events-none': isScrolling, 'opacity-100': !isScrolling }"
+>
+  <button (click)="scrollToNextSection()" class="flex items-center gap-2 hover:text-purple-300 transition">
+    <i-lucide 
+      [img]="currentSectionIndex === sections.length - 1 ? ArrowUp : ArrowDown"
+      class="w-10 h-10">
+    </i-lucide>
+  </button>
+</div>

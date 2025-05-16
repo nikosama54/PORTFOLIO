@@ -1,6 +1,4 @@
 @use "tailwindcss";
-
-
 html,
 body {
     height: 100%;
@@ -28,4 +26,26 @@ body {
     height: auto;
     object-fit: cover;
   }
-  
+  html {
+  scroll-behavior: smooth;
+}
+
+main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Clase común para todas las secciones */
+.section {
+  width: 100%;
+  min-height: 100vh; // ocupa toda la altura de la pantalla
+  padding: 4rem 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+
