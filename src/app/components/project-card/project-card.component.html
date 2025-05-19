@@ -5,8 +5,14 @@
         <h3 class="text-xl font-bold mb-2">{{ title }}</h3>
         <p class="text-sm text-white/80">{{ description }}</p>
     </div>
+    <div class=" mt-1 flex gap-1">
+        <button (click)="openModal()" class="text-indigo-600 hover:underline">
+            Más información...
+        </button>
+    </div>
+
     <div class=" mt-1 flex gap-1 containerTecnologies">
-       <app-tech-icons [technologies]="technologies" />
+        <app-tech-icons [technologies]="technologies" />
     </div>
     <div class=" mt-1 flex gap-1 containerTecnologies"></div>
     <div class="mt-4 flex justify-between gap-2">
@@ -38,3 +44,7 @@
         </div>
     </div>
 </div>
+<!-- Modal -->
+<app-project-modal [visible]="showModal" [projectTitle]="explain.title"
+    [projectDescription]="explain.projectDescription" [projectImage]="explain.projectImage"
+    (close)="closeModal()"></app-project-modal>

@@ -1,0 +1,19 @@
+@if (visible) {
+<div class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+    (click)="closeModal()">
+    <div class="bg-white rounded-lg max-w-md w-full p-6 relative" (click)="$event.stopPropagation()">
+        <button (click)="closeModal()" class="absolute top-2 right-2 text-gray-600 hover:text-gray-800">
+            ✖
+        </button>
+
+        <h2 class="text-xl font-semibold mb-4 text-indigo-800">
+            {{ projectTitle }}
+        </h2>
+        <p class="text-gray-700 mb-4">{{ projectDescription }}</p>
+
+        @if (projectImage) {
+        <img [src]="projectImage" alt="imagen proyecto" class="rounded-lg w-full" />
+        }
+    </div>
+</div>
+}

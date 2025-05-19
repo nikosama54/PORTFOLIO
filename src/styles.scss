@@ -11,6 +11,9 @@ body {
     background-repeat: no-repeat;
     background-position: center;        
 }
+body.modal-open {
+  overflow: hidden;
+}
 .parallax-wrapper {
     position: fixed;
     top: 0;
