@@ -104,18 +104,18 @@ export const personalProjects: Project[] = [
     }
   },
   {
-    title: 'Acortador de Links',
+    title: 'ToDo App',
     description:
-      'Aplicación web desarrollada como parte de un curso, modificada con funcionalidades y estilos propios.',
+      'Aplicación Android y IOS desarrollada con Ionic + Angular y una conexion a firebase.',
     image: 'assets/images/todo.png',
     liveUrl: 'https://todoapp.com',
     codeUrl: 'https://github.com/nikosama54/todo-app',
     imageUrl: 'assets/images/clima.jpg',
     technologies: ['angular', 'typescript'],
     explain: {
-      title: 'Acortador de Links',
+      title: 'ToDo App',
       projectDescription:
-        'Aplicación sencilla y útil para generar enlaces cortos, ideal para compartir en redes o mensajes.',
+        'Aplicación sencilla y útil listar las tareas diarias, llevar un conteo de estas y organizarse mejor en el dia a dia',
       projectImage: ''
     }
   }
